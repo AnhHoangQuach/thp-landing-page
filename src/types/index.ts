@@ -26,7 +26,7 @@ export interface Room {
   images: ImageAsset[];
 }
 
-export type VehicleCategory = "manual" | "scooter" | "clutch";
+export type VehicleCategory = "manual" | "scooter" | "clutch" | "electric";
 
 export interface Motorbike {
   id: string;

@@ -129,7 +129,12 @@
     "conditions": "Rental conditions",
     "engine": "Engine",
     "transmission": "Transmission",
-    "empty": "No matching vehicles."
+    "empty": "No matching vehicles.",
+    "fromShort": "from {price}",
+    "priceRange": "{min} – {max} / day",
+    "electricMotor": "Electric motor",
+    "priceNote": "Reference prices based on Da Nang rental shops in 2026, two helmets included. Staff confirm the final price and availability when you send a request.",
+    "priceSingle": "{price} / day"
   },
   "tickets": {
     "eyebrow": "Ba Na Hills tickets",

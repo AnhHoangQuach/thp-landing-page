@@ -62,11 +62,11 @@ export function Header() {
         )}
       >
         <div className={cn("container-x flex items-center justify-between gap-6 transition-[height] duration-500", solid ? "h-[68px]" : "h-[84px]")}>
-          <a href="#top" onClick={go("top")} aria-label="Thiên Hân Phát Hotel" className={light ? "text-white" : "text-ocean"}>
+          <a href="#top" onClick={go("top")} aria-label="Thiên Hân Phát Hotel" className={cn("shrink-0", light ? "text-white" : "text-ocean")}>
             <Logo tone={light ? "light" : "dark"} />
           </a>
 
-          <nav aria-label={t("mainNav")} className="hidden xl:block">
+          <nav aria-label={t("mainNav")} className="hidden min-w-0 xl:block">
             <ul className="flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
               {NAV_ITEMS.map((item) => (
                 <li key={item.id} className="relative">
@@ -76,7 +76,7 @@ export function Header() {
                     onMouseEnter={() => setHovered(item.id)}
                     aria-current={active === item.id ? "true" : undefined}
                     className={cn(
-                      "relative block px-3 py-2 text-[0.82rem] font-medium transition-colors",
+                      "relative block whitespace-nowrap px-2 py-2 text-[0.8rem] font-medium transition-colors 2xl:px-3 2xl:text-[0.82rem]",
                       light ? "text-white/85 hover:text-white" : "text-charcoal/75 hover:text-ocean",
                       active === item.id && (light ? "text-white" : "text-ocean"),
                     )}
@@ -85,7 +85,7 @@ export function Header() {
                     {indicator === item.id ? (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute inset-x-3 -bottom-0.5 h-px bg-gold"
+                        className="absolute inset-x-2 -bottom-0.5 h-px bg-gold 2xl:inset-x-3"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ) : null}

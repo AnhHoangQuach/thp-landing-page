@@ -129,7 +129,12 @@
     "conditions": "Điều kiện thuê",
     "engine": "Động cơ",
     "transmission": "Hộp số",
-    "empty": "Không có xe phù hợp."
+    "empty": "Không có xe phù hợp.",
+    "fromShort": "từ {price}",
+    "priceRange": "{min} – {max} / ngày",
+    "electricMotor": "Động cơ điện",
+    "priceNote": "Giá tham khảo theo mặt bằng các tiệm cho thuê xe tại Đà Nẵng năm 2026, đã gồm 2 mũ bảo hiểm. Giá thực tế và xe còn trống được nhân viên xác nhận khi bạn gửi yêu cầu.",
+    "priceSingle": "{price} / ngày"
   },
   "tickets": {
     "eyebrow": "Vé Bà Nà Hills",
