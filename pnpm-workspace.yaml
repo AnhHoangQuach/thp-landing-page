@@ -1,0 +1,6 @@
+# Install-script policy (pnpm 10+ blocks dependency build scripts by default).
+# Both packages are only used by next-intl's optional message extractor, which
+# this project does not run, so their native builds are not needed.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
