@@ -16,19 +16,26 @@ Zod 4 · next-intl (vi default, en) · Vaul (mobile bottom sheet) · react-day-p
 
 ## Getting started
 
+Requirements: **Node.js 26** (see `.nvmrc`) and **pnpm 12** (pinned in `package.json` → `packageManager`).
+
 ```bash
+nvm use                      # Node 26 from .nvmrc
+corepack enable              # provides the pinned pnpm version
 cp .env.example .env.local   # fill TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, NEXT_PUBLIC_SITE_URL …
-npm install
-npm run dev                  # http://localhost:3000 (vi) · /en
+pnpm install
+pnpm dev                     # http://localhost:3000 (vi) · /en
 ```
+
+Dependency build scripts are blocked by default in pnpm; the allow/deny list lives in `pnpm-workspace.yaml`
+(`allowBuilds`). If you add a package that needs a native build, approve it with `pnpm approve-builds <pkg>`.
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Dev server |
-| `npm run build` / `npm start` | Production build / serve |
-| `npm run lint` | ESLint (Next core-web-vitals + TS) |
-| `npm run typecheck` | Generate route types and run `tsc` |
-| `npm test` | Vitest: pricing, validation, Telegram templates |
+| `pnpm dev` | Dev server |
+| `pnpm build` / `pnpm start` | Production build / serve |
+| `pnpm lint` | ESLint (Next core-web-vitals + TS) |
+| `pnpm typecheck` | Generate route types and run `tsc` |
+| `pnpm test` | Vitest: pricing, validation, Telegram templates |
 
 ## Project structure
 

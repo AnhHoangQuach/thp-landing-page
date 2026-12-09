@@ -8,14 +8,16 @@
 3. Send any message in the group, then open
    `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `message.chat.id` (negative number, often `-100…`)
    → `TELEGRAM_CHAT_ID`.
-4. Test locally: `npm run dev`, submit a booking — the group should receive `🏨 YÊU CẦU ĐẶT PHÒNG MỚI`.
+4. Test locally: `pnpm dev`, submit a booking — the group should receive `🏨 YÊU CẦU ĐẶT PHÒNG MỚI`.
 
 Never put the token in a `NEXT_PUBLIC_*` variable or commit it. It is only read in `src/lib/telegram.ts`
 (guarded by `server-only`).
 
 ## 2. Vercel
 
-1. Import the GitHub repo in Vercel (framework preset: Next.js, Node 20+).
+1. Import the GitHub repo in Vercel (framework preset: Next.js). Vercel detects pnpm from `pnpm-lock.yaml` and the
+   version from `packageManager`. Under Settings → Build and Deployment, set **Node.js Version** to **26.x** to match
+   `.nvmrc` / `engines`.
 2. Project → Settings → Environment Variables (Production + Preview):
    - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
    - `NEXT_PUBLIC_SITE_URL` = `https://your-domain` (no trailing slash — used for canonical URLs, sitemap, OG and
