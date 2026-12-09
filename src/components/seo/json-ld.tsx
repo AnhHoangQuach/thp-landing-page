@@ -31,7 +31,6 @@ export function HotelJsonLd({ locale }: { locale: string }) {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Đặt phòng khách sạn" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Thuê xe máy Đà Nẵng" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Đặt vé Bà Nà Hills" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Combo du lịch Đà Nẵng" } },
     ],
   };
   return (

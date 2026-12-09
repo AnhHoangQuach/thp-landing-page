@@ -21,7 +21,7 @@ async function loadFont(family: string, weight: number, text: string): Promise<A
 export default async function OpengraphImage() {
   const title = "Thiên Hân Phát";
   const tagline = "Chạm đến Đà Nẵng. Tận hưởng từng khoảnh khắc.";
-  const meta = "Phòng nghỉ · Thuê xe máy · Vé Bà Nà Hills · Combo du lịch";
+  const meta = "Phòng nghỉ · Thuê xe máy · Vé Bà Nà Hills";
   const address = "580 Nguyễn Hữu Thọ, Đà Nẵng";
   const [display, body] = await Promise.all([
     loadFont("Playfair+Display", 600, `${title}${tagline}HOTEL`),

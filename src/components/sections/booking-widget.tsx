@@ -1,6 +1,6 @@
 "use client";
 
-import { BedDouble, Bike, MountainSnow, Sparkles, type LucideIcon } from "lucide-react";
+import { BedDouble, Bike, MountainSnow, type LucideIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
@@ -20,7 +20,6 @@ const TABS: { type: BookingType; icon: LucideIcon }[] = [
   { type: "HOTEL", icon: BedDouble },
   { type: "MOTORBIKE", icon: Bike },
   { type: "BANA_HILLS", icon: MountainSnow },
-  { type: "COMBO", icon: Sparkles },
 ];
 
 /** A cell in the widget grid: small caps label above a borderless control. */
@@ -48,7 +47,6 @@ export function BookingWidget() {
     HOTEL: buildDefaults({ type: "HOTEL" }),
     MOTORBIKE: buildDefaults({ type: "MOTORBIKE" }),
     BANA_HILLS: buildDefaults({ type: "BANA_HILLS" }),
-    COMBO: buildDefaults({ type: "COMBO" }),
   }));
   const v = drafts[active];
   const set = (patch: Partial<BookingFormValues>) => setDrafts((d) => ({ ...d, [active]: { ...d[active], ...patch } }));
@@ -184,13 +182,6 @@ export function BookingWidget() {
                     {itemSelect(t("package"))}
                     {stepper(tc("adults"), "adults", 1, LIMITS.guests.max)}
                     {stepper(tc("children"), "children", 0, LIMITS.guests.max)}
-                  </>
-                )}
-                {active === "COMBO" && (
-                  <>
-                    {date(t("travelDate"), "startDate", today)}
-                    {itemSelect(t("comboPackage"))}
-                    {stepper(tc("guests"), "guests", 1, LIMITS.guests.max)}
                   </>
                 )}
               </div>

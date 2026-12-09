@@ -2,14 +2,12 @@ import "server-only";
 import { getRoom } from "@/data/rooms";
 import { getMotorbike } from "@/data/motorbikes";
 import { getTicketPackage } from "@/data/tickets";
-import { getCombo } from "@/data/combos";
 import { escapeHtml } from "@/lib/security";
 import { formatDateVN, formatVND } from "@/lib/utils";
-import { addDaysISO, type Estimate } from "../pricing";
+import type { Estimate } from "../pricing";
 import type {
   BanaRequest,
   BookingRequest,
-  ComboRequest,
   ContactDetails,
   ContactMessageInput,
   HotelRequest,
@@ -84,22 +82,10 @@ function banaBody(s: BanaRequest): string {
   ]);
 }
 
-function comboBody(s: ComboRequest): string {
-  const combo = getCombo(s.itemId);
-  return rows([
-    ["Gói combo", combo?.name.vi ?? s.itemId],
-    ["Thời gian", combo?.duration.vi],
-    ["Ngày bắt đầu", formatDateVN(s.startDate)],
-    ["Ngày kết thúc", combo ? formatDateVN(addDaysISO(s.startDate, combo.nights)) : undefined],
-    ["Số khách", s.guests],
-  ]);
-}
-
 const TITLES = {
   HOTEL: "🏨 YÊU CẦU ĐẶT PHÒNG MỚI",
   MOTORBIKE: "🛵 YÊU CẦU THUÊ XE MÁY MỚI",
   BANA_HILLS: "🚡 YÊU CẦU ĐẶT VÉ BÀ NÀ HILLS MỚI",
-  COMBO: "🧳 YÊU CẦU ĐẶT COMBO DU LỊCH MỚI",
 } as const;
 
 /** One template per booking type; all share the header/footer layout. */
@@ -115,9 +101,6 @@ export function renderBookingMessage(request: BookingRequest, reference: string,
       break;
     case "BANA_HILLS":
       body = banaBody(service);
-      break;
-    case "COMBO":
-      body = comboBody(service);
       break;
   }
   return [header(TITLES[service.type], reference, contact), body, footer(contact, estimate, locale)].join("\n");

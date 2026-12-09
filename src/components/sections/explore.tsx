@@ -29,7 +29,7 @@ export async function Explore() {
           <Reveal className="lg:col-span-4">
             <p className="leading-relaxed text-charcoal/70">{t("lead")}</p>
             <div className="mt-6">
-              <ScrollLinkButton target="#combos" variant="outline">
+              <ScrollLinkButton target="#motorbikes" variant="outline">
                 {t("plan")}
               </ScrollLinkButton>
             </div>
