@@ -43,7 +43,7 @@ describe("server validation", () => {
     expect(parsed.contact.fullName).toBe("Nguyễn Văn A");
     expect(parsed.contact.phone).toBe("0905123456");
     expect(parsed.contact.email).toBeUndefined();
-    expect(estimateRequest(parsed.service).total).toBe(1_100_000);
+    expect(estimateRequest(parsed.service).total).toBe(1_000_000);
   });
 
   it("ignores any client-supplied price field", () => {

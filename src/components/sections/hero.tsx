@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, MapPin, Pause, Play } from "lucide-react";
+import { ArrowDown, ChevronLeft, ChevronRight, MapPin, Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Magnetic } from "@/components/motion/magnetic";
@@ -8,6 +8,7 @@ import { useSmoothScroll } from "@/components/motion/smooth-scroll";
 import { Button } from "@/components/ui/button";
 import { SmartImage } from "@/components/ui/smart-image";
 import { img } from "@/data/images";
+import { hotelPhoto } from "@/data/hotel-photos";
 import { useBooking } from "@/features/booking/booking-provider";
 import { usePrefersReducedMotion } from "@/hooks/use-media-query";
 import { gsap, MQ, useGSAP } from "@/lib/gsap";
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
 const SLIDES = [
   { src: img.goldenBridge, alt: "Cầu Vàng, Bà Nà Hills", caption: "Bà Nà Hills" },
   { src: img.dragonBridge, alt: "Cầu Rồng bên sông Hàn", caption: "Cầu Rồng · Sông Hàn" },
+  { src: hotelPhoto("668156141"), alt: "Sảnh khách sạn Thiên Hân Phát", caption: "Thiên Hân Phát Hotel" },
   { src: img.cityBeachAerial, alt: "Biển và thành phố Đà Nẵng nhìn từ trên cao", caption: "Biển Mỹ Khê" },
   { src: img.hoiAnLanterns, alt: "Đèn lồng phố cổ Hội An", caption: "Phố cổ Hội An" },
 ];
@@ -23,6 +25,7 @@ const INTERVAL = 6500;
 
 export function Hero() {
   const t = useTranslations("hero");
+  const tc = useTranslations("common");
   const { openBooking } = useBooking();
   const { scrollTo } = useSmoothScroll();
   const reduced = usePrefersReducedMotion();
@@ -105,14 +108,14 @@ export function Hero() {
         <div className="grain absolute inset-0" />
       </div>
 
-      <div data-hero-content className="container-x relative flex flex-1 flex-col justify-end pb-48 pt-36 sm:pb-64 lg:pb-[18rem]">
-        <div className="max-w-5xl">
+      <div data-hero-content className="container-x relative flex flex-1 flex-col justify-end pb-60 pt-36 sm:pb-64 lg:pb-[18rem]">
+        <div className="max-w-6xl">
           <p data-hero-fade className="eyebrow eyebrow-light mb-6">{t("eyebrow")}</p>
           <h1 className="display-xl font-medium text-white">
-            <span className="block overflow-hidden pb-[0.06em]">
+            <span className="-mt-[0.18em] block overflow-hidden pb-[0.04em] pt-[0.18em]">
               <span data-hero-line className="block">{t("line1")}</span>
             </span>
-            <span className="block overflow-hidden pb-[0.12em]">
+            <span className="-mt-[0.18em] block overflow-hidden pb-[0.12em] pt-[0.18em]">
               <span data-hero-line className="block italic text-gold-300">{t("line2")}</span>
             </span>
           </h1>
@@ -137,12 +140,20 @@ export function Hero() {
       </div>
 
       {/* Slide meta + controls */}
-      <div className="container-x pointer-events-none absolute inset-x-0 bottom-40 hidden items-end justify-between sm:flex lg:bottom-[12.5rem]">
-        <p data-hero-fade className="flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-white/70">
+      <div className="container-x pointer-events-none absolute inset-x-0 bottom-40 flex items-end justify-end gap-6 lg:justify-between lg:bottom-[12.5rem]">
+        <p data-hero-fade className="hidden min-w-0 items-center gap-2 text-xs uppercase tracking-[0.24em] text-white/70 lg:flex">
           <MapPin className="size-3.5 text-gold" /> {t("location")} — <span className="text-white">{SLIDES[index]?.caption}</span>
         </p>
-        <div data-hero-fade className="pointer-events-auto flex items-center gap-4">
-          <div className="flex items-center gap-2">
+        <div data-hero-fade className="pointer-events-auto flex items-center gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => setIndex((i) => (i - 1 + SLIDES.length) % SLIDES.length)}
+            className="grid size-9 place-items-center rounded-full border border-white/25 text-white/80 transition hover:bg-white hover:text-ocean"
+            aria-label={tc("previous")}
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {SLIDES.map((s, i) => (
               <button
                 key={s.src}
@@ -150,7 +161,7 @@ export function Hero() {
                 onClick={() => setIndex(i)}
                 aria-label={t("slideLabel", { index: i + 1, total: SLIDES.length })}
                 aria-current={i === index ? "true" : undefined}
-                className="group relative h-6 w-10"
+                className="group relative h-6 w-7 sm:w-10"
               >
                 <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/30" />
                 <span
@@ -161,6 +172,14 @@ export function Hero() {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setIndex((i) => (i + 1) % SLIDES.length)}
+            className="grid size-9 place-items-center rounded-full border border-white/25 text-white/80 transition hover:bg-white hover:text-ocean"
+            aria-label={tc("next")}
+          >
+            <ChevronRight className="size-4" />
+          </button>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}

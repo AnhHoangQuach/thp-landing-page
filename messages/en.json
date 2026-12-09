@@ -86,15 +86,20 @@
   "about": {
     "eyebrow": "About us",
     "title": "A place to pause on journeys worth remembering.",
-    "lead": "On Nguyen Huu Tho street, Thien Han Phat is a convenient base for every journey — the airport, the city centre, My Khe Beach and the peak of Ba Na are all within easy reach.",
+    "lead": "On Nguyen Huu Tho street, Thien Han Phat is just 6 km from the international airport and 4.7 km from the city centre — an easy starting point for the Dragon Bridge, My Khe Beach or the peak of Ba Na.",
     "body": "We believe a great trip starts with simple things: a clean room, a bike ready to go and local friends happy to point the way. Rooms, motorbikes and sightseeing tickets are all arranged in one place.",
-    "locationTitle": "Location",
-    "nearbyTitle": "Approximate distances",
-    "amenitiesTitle": "Facilities",
-    "amenitiesNote": "Facility list pending confirmation by the hotel.",
+    "locationTitle": "Location & distances",
+    "amenitiesTitle": "Hotel facilities",
+    "amenitiesNote": "As listed on Booking.com",
     "cta": "Explore rooms",
-    "checkIn": "Check-in from",
-    "checkOut": "Check-out by"
+    "nearbyGroups": {
+      "transport": "Getting around",
+      "landmark": "Sights",
+      "beach": "Beaches",
+      "family": "Fun & shopping"
+    },
+    "rulesTitle": "Good to know",
+    "stars": "{count}-star hotel"
   },
   "rooms": {
     "eyebrow": "Rooms",
@@ -124,7 +129,12 @@
     "conditions": "Rental conditions",
     "engine": "Engine",
     "transmission": "Transmission",
-    "empty": "No matching vehicles."
+    "empty": "No matching vehicles.",
+    "fromShort": "from {price}",
+    "priceRange": "{min} – {max} / day",
+    "electricMotor": "Electric motor",
+    "priceNote": "Reference prices based on Da Nang rental shops in 2026, two helmets included. Staff confirm the final price and availability when you send a request.",
+    "priceSingle": "{price} / day"
   },
   "tickets": {
     "eyebrow": "Ba Na Hills tickets",
@@ -147,7 +157,7 @@
     "includes": "Includes",
     "itinerary": "Suggested itinerary",
     "book": "Book combo",
-    "scrollHint": "Drag to see more"
+    "scrollHint": "Swipe or use the arrows"
   },
   "explore": {
     "eyebrow": "Explore Da Nang",
@@ -283,5 +293,9 @@
       "spam": "Invalid request",
       "fallback": "Invalid value"
     }
+  },
+  "location": {
+    "title": "A convenient location",
+    "note": "Estimated distances from Booking.com / OpenStreetMap — actual routes may differ."
   }
 }

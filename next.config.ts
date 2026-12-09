@@ -18,7 +18,10 @@ const nextConfig: NextConfig = {
     qualities: [60, 75, 85],
     // MOCK PHOTOGRAPHY: Unsplash images are placeholders until the hotel supplies
     // its own photos. Move real assets to /public/images and drop this pattern.
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+      { protocol: "https", hostname: "cf.bstatic.com", pathname: "/xdata/images/hotel/**" },
+    ],
   },
   turbopack: {
     rules: {

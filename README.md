@@ -62,11 +62,14 @@ tests/                    Vitest suites
 
 Everything marked `MOCK` / `REFERENCE` in `src/data` is placeholder content:
 
-- **Photos** (`src/data/images.ts`) — Unsplash placeholders. The room and lobby photos are *not* the real hotel.
-  Put authentic photos in `public/images` and point the data files at them (then remove the Unsplash
-  `remotePatterns` in `next.config.ts`).
-- **Rooms, prices, sizes** (`src/data/rooms.ts`), **motorbike fleet & prices** (`motorbikes.ts`), **combos**
-  (`combos.ts`), **amenities & distances** (`hotel.ts`, `destinations.ts`).
+- **Hotel photos** (`src/data/hotel-photos.ts`) — the property's own photos from its Booking.com listing,
+  served from Booking's CDN (`cf.bstatic.com`). Confirm the hotel owns them, then run
+  `pnpm photos:download` to copy them to `public/images/hotel` (the site switches to the local files
+  automatically) and drop the `cf.bstatic.com` pattern in `next.config.ts`.
+- **Destination / scooter / Bà Nà photos** (`src/data/images.ts`) — Unsplash stock.
+- **Rooms, prices, sizes** (`src/data/rooms.ts`): room types and amenities follow Booking.com, sizes and prices
+  are MOCK. **Motorbike fleet & prices** (`motorbikes.ts`), **combos** (`combos.ts`) are MOCK.
+  Distances in `hotel.ts` follow Booking.com (straight-line); `destinations.ts` distances are approximate.
 - **Bà Nà Hills prices** (`tickets.ts`) — publish only prices verified against Sun World's official list.
 - **Reviews** (`reviews.ts`) — empty on purpose; the section stays hidden until real, verifiable reviews are added.
 - **Contact details** — hotline, Zalo and email come from env vars; nothing is invented. Empty → hidden / "Đang cập nhật".
@@ -89,8 +92,8 @@ Everything marked `MOCK` / `REFERENCE` in `src/data` is placeholder content:
 
 ## Animation guidelines
 
-- GSAP owns scroll-driven work (hero intro/parallax, SplitText masked headings, masked image reveals, pinned
-  horizontal combos, Bà Nà banner). Motion owns component state (tabs, modals, drawers, hover, form states).
+- GSAP owns scroll-driven work (hero intro/parallax, SplitText masked headings, masked image reveals, Bà Nà
+  banner). Carousels (rooms, combos) use Embla with prev/next buttons. Motion owns component state (tabs, modals, drawers, hover, form states).
   They never animate the same node.
 - All GSAP work lives in `gsap.matchMedia()` blocks: nothing runs with `prefers-reduced-motion`, parallax and pinning
   run on ≥1024px only, Lenis is disabled on touch devices.

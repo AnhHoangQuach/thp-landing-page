@@ -1,8 +1,8 @@
 /**
- * MOCK PHOTOGRAPHY — REPLACE BEFORE PRODUCTION.
- * These are Unsplash photos used as placeholders (Unsplash License). The hotel
- * room/lobby photos are NOT of Thiên Hân Phát Hotel. Swap them for authentic
- * hotel photography (ideally local files in /public/images) before launch.
+ * STOCK PHOTOGRAPHY (not the hotel): replace with own photos when available.
+ * Destination, Bà Nà and scooter imagery from Unsplash (Unsplash License).
+ * Photos of the hotel itself live in ./hotel-photos.ts (from its Booking.com
+ * listing).
  */
 const u = (id: string, w = 2000) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -40,19 +40,4 @@ export const img = {
   scooterRider: u("photo-1713246716661-adcbe27c6b5e"),
   scooterMan: u("photo-1679058398687-9e739dac45de"),
   scooterAlley: u("photo-1712994121512-33d1261919c7"),
-  // Hotel (placeholders, not the real property)
-  roomWhite: u("photo-1618773928121-c32242e63f39"),
-  roomGarden: u("photo-1611892440504-42a792e24d32"),
-  roomSunlight: u("photo-1759328257280-28bdb3050be3"),
-  roomLinen: u("photo-1631049307264-da0ec9d70304"),
-  roomLinen2: u("photo-1631049552057-403cdb8f0658"),
-  roomGray: u("photo-1629140727571-9b5c6f6267b4"),
-  roomWood: u("photo-1765547090903-348b711f0eee"),
-  roomMarble: u("photo-1778205015308-1ed324aea202"),
-  roomLiving: u("photo-1583847268964-b28dc8f51f92"),
-  roomSofa: u("photo-1578683010236-d716f9a3f461"),
-  lobby: u("photo-1621293954908-907159247fc8"),
-  lobbyReception: u("photo-1758193783649-13371d7fb8dd"),
-  lobbyLounge: u("photo-1587702068694-a909ef4aa346"),
-  pool: u("photo-1551882547-ff40c63fe5fa"),
 } as const;

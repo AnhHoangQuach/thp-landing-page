@@ -9,7 +9,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { NativeSelect } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SmartImage } from "@/components/ui/smart-image";
-import { motorbikes, vehicleCategories } from "@/data/motorbikes";
+import { fromPriceByCategory, motorbikes, vehicleCategories } from "@/data/motorbikes";
 import { useBooking } from "@/features/booking/booking-provider";
 import { LIMITS, MOTORBIKE_TIME_SLOTS } from "@/features/booking/constants";
 import { addDaysISO, rentalDays } from "@/features/booking/pricing";
@@ -32,13 +32,24 @@ export function MotorbikeCatalog() {
   const [returnTime, setReturnTime] = useState("08:00");
   const days = rentalDays(pickupDate, pickupTime, returnDate, returnTime);
 
-  const list = useMemo(() => (filter === "all" ? motorbikes : motorbikes.filter((m) => m.category === filter)), [filter]);
-  const filters: { id: Filter; label: string }[] = [{ id: "all", label: t("all") }, ...vehicleCategories.map((c) => ({ id: c.id, label: c.label[locale] }))];
+  const groups = useMemo(
+    () =>
+      vehicleCategories
+        .filter((c) => filter === "all" || c.id === filter)
+        .map((c) => ({ ...c, bikes: motorbikes.filter((m) => m.category === c.id) }))
+        .filter((g) => g.bikes.length > 0),
+    [filter],
+  );
+  const filters: { id: Filter; label: string; from?: number }[] = [
+    { id: "all", label: t("all") },
+    ...vehicleCategories.map((c) => ({ id: c.id, label: c.label[locale], from: fromPriceByCategory(c.id) })),
+  ];
+  const rent = { pickupDate, pickupTime, returnDate, returnTime };
 
   return (
     <div className="flex flex-col gap-10">
       {/* Controls */}
-      <div className="grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-10">
+      <div className="grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-6 2xl:grid-cols-[auto_1fr] 2xl:items-end 2xl:gap-10">
         <div>
           <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/50" id={`${uid}-filter`}>
             {t("filterLabel")}
@@ -56,6 +67,11 @@ export function MotorbikeCatalog() {
                 >
                   {filter === f.id ? <motion.span layoutId="bike-filter-pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: "spring", stiffness: 400, damping: 34 }} /> : null}
                   <span className="relative">{f.label}</span>
+                  {f.from ? (
+                    <span className={cn("relative ml-1.5 text-xs font-normal", filter === f.id ? "text-ocean/70" : "text-white/45")}>
+                      {t("fromShort", { price: formatVND(f.from) })}
+                    </span>
+                  ) : null}
                 </button>
               ))}
             </div>
@@ -101,24 +117,43 @@ export function MotorbikeCatalog() {
         </fieldset>
       </div>
 
-      {/* Catalog */}
-      <motion.ul layout className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((bike) => (
-            <motion.li
-              key={bike.id}
-              layout
-              initial={{ opacity: 0, scale: 0.96, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <BikeCard bike={bike} days={days} onRent={{ pickupDate, pickupTime, returnDate, returnTime }} />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </motion.ul>
-      {list.length === 0 ? <p className="text-white/60">{t("empty")}</p> : null}
+      {/* Catalog, grouped by vehicle type */}
+      <div className="flex flex-col gap-14">
+        {groups.map((group) => (
+          <section key={group.id} aria-labelledby={`${uid}-${group.id}`}>
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-white/10 pb-4">
+              <h3 id={`${uid}-${group.id}`} className="font-display text-2xl text-white sm:text-3xl">
+                {group.label[locale]} <span className="font-sans text-sm text-white/50">· {group.hint[locale]}</span>
+              </h3>
+              <p className="text-sm text-white/60">
+                {(() => {
+                  const prices = group.bikes.map((b) => b.pricePerDay);
+                  const [min, max] = [Math.min(...prices), Math.max(...prices)];
+                  return min === max ? t("priceSingle", { price: formatVND(min) }) : t("priceRange", { min: formatVND(min), max: formatVND(max) });
+                })()}
+              </p>
+            </div>
+            <motion.ul layout className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {group.bikes.map((bike) => (
+                  <motion.li
+                    key={bike.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <BikeCard bike={bike} days={days} onRent={rent} />
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </motion.ul>
+          </section>
+        ))}
+      </div>
+      {groups.length === 0 ? <p className="text-white/60">{t("empty")}</p> : null}
+      <p className="text-xs leading-relaxed text-white/50">{t("priceNote")}</p>
     </div>
   );
 }
@@ -157,7 +192,7 @@ function BikeCard({
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-mist">
           <li className="flex items-center gap-1.5"><Cog className="size-3.5 text-emerald" />{bike.transmission[locale]}</li>
-          <li className="flex items-center gap-1.5"><Gauge className="size-3.5 text-emerald" />{bike.engine}</li>
+          <li className="flex items-center gap-1.5"><Gauge className="size-3.5 text-emerald" />{bike.engine === "electric" ? t("electricMotor") : bike.engine}</li>
         </ul>
         <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{bike.description[locale]}</p>
 

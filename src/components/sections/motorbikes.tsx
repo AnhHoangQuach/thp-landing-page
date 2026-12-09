@@ -7,7 +7,6 @@ import { SectionHeading } from "./section-heading";
 
 export async function Motorbikes() {
   const t = await getTranslations("motorbikes");
-  const tc = await getTranslations("common");
   return (
     <section id="motorbikes" aria-labelledby="motorbikes-title" className="relative overflow-hidden bg-ocean py-24 text-white sm:py-32 lg:py-40">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-20 size-[600px] rounded-full bg-emerald/25 blur-[140px]" />
@@ -22,7 +21,6 @@ export async function Motorbikes() {
         </div>
         <Reveal>
           <MotorbikeCatalog />
-          <p className="mt-8 text-xs text-white/50">{tc("referenceNote")}</p>
         </Reveal>
       </div>
     </section>
