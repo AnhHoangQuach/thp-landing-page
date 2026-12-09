@@ -26,7 +26,7 @@ const TABS: { type: BookingType; icon: LucideIcon }[] = [
 /** A cell in the widget grid: small caps label above a borderless control. */
 function Cell({ label, htmlFor, children, className }: { label: string; htmlFor?: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("flex min-w-0 flex-col justify-center gap-1 border-charcoal/10 px-5 py-3 lg:border-l lg:first:border-l-0", className)}>
+    <div className={cn("flex min-w-0 flex-col justify-center gap-1 border-charcoal/10 px-4 py-3 sm:px-5 xl:flex-1 xl:border-l xl:first:border-l-0", className)}>
       <label htmlFor={htmlFor} className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-mist">
         {label}
       </label>
@@ -56,7 +56,7 @@ export function BookingWidget() {
   const id = (n: string) => `${uid}-${n}`;
 
   const itemSelect = (label: string) => (
-    <Cell label={label} htmlFor={id("item")} className="lg:min-w-[12rem]">
+    <Cell label={label} htmlFor={id("item")} className="max-sm:col-span-2 xl:min-w-[12rem] xl:flex-[1.8]">
       <select id={id("item")} className={bareSelect} value={v.itemId} onChange={(e) => set({ itemId: e.target.value })}>
         {itemsByType[active].map((item) => (
           <option key={item.id} value={item.id}>
@@ -85,7 +85,7 @@ export function BookingWidget() {
     </Cell>
   );
   const time = (label: string, dateKey: keyof BookingFormValues, timeKey: keyof BookingFormValues, min: string, onPick?: (iso: string) => Partial<BookingFormValues>) => (
-    <Cell label={label} htmlFor={id(dateKey)} className="max-sm:col-span-2 lg:min-w-[14rem]">
+    <Cell label={label} htmlFor={id(dateKey)} className="max-sm:col-span-2 max-sm:border-t xl:min-w-[13rem] xl:flex-[1.6]">
       <div className="flex items-center gap-2">
         <DatePicker
           id={id(dateKey)}
@@ -157,9 +157,9 @@ export function BookingWidget() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col lg:flex-row lg:items-stretch"
+              className="flex flex-col xl:flex-row xl:items-stretch"
             >
-              <div className="grid flex-1 grid-cols-2 divide-charcoal/10 max-lg:[&>*:nth-child(n+3)]:border-t sm:grid-cols-3 lg:flex lg:divide-x-0">
+              <div className="grid flex-1 grid-cols-2 divide-charcoal/10 max-xl:[&>*:nth-child(n+3)]:border-t sm:grid-cols-3 xl:flex xl:divide-x-0">
                 {active === "HOTEL" && (
                   <>
                     {date(t("checkIn"), "checkIn", today, (iso) => (v.checkOut && v.checkOut > iso ? {} : { checkOut: addDaysISO(iso, 1) }))}
@@ -194,9 +194,9 @@ export function BookingWidget() {
                   </>
                 )}
               </div>
-              <div className="flex items-center border-t border-charcoal/10 p-3 lg:border-l lg:border-t-0">
+              <div className="flex shrink-0 items-center border-t border-charcoal/10 p-3 xl:w-52 xl:border-l xl:border-t-0">
                 <Magnetic className="w-full">
-                  <Button size="lg" className="w-full lg:h-full lg:min-h-16 lg:rounded-2xl" onClick={() => openBooking({ ...v, type: active })}>
+                  <Button size="lg" className="w-full xl:h-full xl:min-h-16 xl:rounded-2xl" onClick={() => openBooking({ ...v, type: active })}>
                     {t(`cta.${active}`)}
                   </Button>
                 </Magnetic>

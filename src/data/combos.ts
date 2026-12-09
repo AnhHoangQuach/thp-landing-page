@@ -10,7 +10,7 @@ export const combos: ComboPackage[] = [
     nights: 1,
     image: { src: img.scooterCouple, alt: { vi: "Đi xe máy khám phá Đà Nẵng", en: "Exploring Da Nang by scooter" } },
     includes: [
-      { vi: "1 đêm phòng Superior", en: "1 night Superior room" },
+      { vi: "1 đêm Phòng Đôi Tiêu Chuẩn", en: "1 night Standard Double" },
       { vi: "Xe tay ga 2 ngày", en: "Scooter for 2 days" },
       { vi: "Bản đồ gợi ý lịch trình", en: "Suggested route map" },
     ],
@@ -27,7 +27,7 @@ export const combos: ComboPackage[] = [
     nights: 1,
     image: { src: img.goldenBridge, alt: { vi: "Cầu Vàng Bà Nà", en: "Golden Bridge" } },
     includes: [
-      { vi: "1 đêm phòng Deluxe", en: "1 night Deluxe room" },
+      { vi: "1 đêm Phòng Đôi Deluxe", en: "1 night Deluxe Double" },
       { vi: "Vé cáp treo Bà Nà Hills", en: "Ba Na Hills cable car ticket" },
     ],
     itinerary: [
@@ -44,7 +44,7 @@ export const combos: ComboPackage[] = [
     nights: 2,
     image: { src: img.banaVillage, alt: { vi: "Bà Nà nhìn từ trên cao", en: "Ba Na from above" } },
     includes: [
-      { vi: "2 đêm phòng Deluxe", en: "2 nights Deluxe room" },
+      { vi: "2 đêm Phòng Đôi Deluxe", en: "2 nights Deluxe Double" },
       { vi: "Xe tay ga 3 ngày", en: "Scooter for 3 days" },
       { vi: "Vé cáp treo Bà Nà Hills", en: "Ba Na Hills cable car ticket" },
     ],
@@ -63,7 +63,7 @@ export const combos: ComboPackage[] = [
     nights: 1,
     image: { src: img.dragonBridge, alt: { vi: "Cầu Rồng", en: "Dragon Bridge" } },
     includes: [
-      { vi: "1 đêm phòng Superior", en: "1 night Superior room" },
+      { vi: "1 đêm Phòng Đôi Tiêu Chuẩn", en: "1 night Standard Double" },
       { vi: "Xe tay ga 2 ngày", en: "Scooter for 2 days" },
       { vi: "Lịch trình gợi ý chi tiết", en: "Detailed self-guided plan" },
     ],
@@ -80,7 +80,7 @@ export const combos: ComboPackage[] = [
     nights: 2,
     image: { src: img.hoiAnLanterns, alt: { vi: "Đèn lồng Hội An", en: "Hoi An lanterns" } },
     includes: [
-      { vi: "2 đêm phòng Deluxe", en: "2 nights Deluxe room" },
+      { vi: "2 đêm Phòng Đôi Deluxe", en: "2 nights Deluxe Double" },
       { vi: "Xe tay ga 3 ngày", en: "Scooter for 3 days" },
       { vi: "Vé cáp treo Bà Nà Hills", en: "Ba Na Hills cable car ticket" },
     ],

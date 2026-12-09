@@ -11,7 +11,7 @@ export const destinations: Destination[] = [
       vi: "Bãi cát trắng dài, nước trong xanh — nơi đón bình minh đẹp nhất thành phố.",
       en: "A long ribbon of white sand and clear water — the city's best sunrise.",
     },
-    distance: { vi: "~7 km", en: "~7 km" },
+    distance: { vi: "~6 km", en: "~6 km" },
     image: { src: img.myKhe, alt: { vi: "Biển Mỹ Khê", en: "My Khe Beach" } },
   },
   {
@@ -55,7 +55,7 @@ export const destinations: Destination[] = [
       vi: "Năm ngọn núi đá vôi với hang động, chùa chiền và tầm nhìn ra biển.",
       en: "Five limestone peaks with caves, pagodas and sea views.",
     },
-    distance: { vi: "~8 km", en: "~8 km" },
+    distance: { vi: "~6 km", en: "~6 km" },
     image: { src: img.marbleMountains, alt: { vi: "Ngũ Hành Sơn", en: "Marble Mountains" } },
   },
   {

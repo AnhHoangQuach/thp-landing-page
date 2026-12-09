@@ -24,7 +24,7 @@ export default async function OpengraphImage() {
   const meta = "Phòng nghỉ · Thuê xe máy · Vé Bà Nà Hills · Combo du lịch";
   const address = "580 Nguyễn Hữu Thọ, Đà Nẵng";
   const [display, body] = await Promise.all([
-    loadFont("Cormorant+Garamond", 600, `${title}${tagline}HOTEL`),
+    loadFont("Playfair+Display", 600, `${title}${tagline}HOTEL`),
     loadFont("Be+Vietnam+Pro", 500, `${meta}${address}`),
   ]);
   const fonts = [
@@ -51,8 +51,8 @@ export default async function OpengraphImage() {
           HOTEL · ĐÀ NẴNG
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Display", fontSize: 128, lineHeight: 1 }}>{title}</div>
-          <div style={{ fontFamily: "Display", fontSize: 48, marginTop: 20, color: "#DCC4A1" }}>{tagline}</div>
+          <div style={{ fontFamily: "Display", fontSize: 112, lineHeight: 1.1 }}>{title}</div>
+          <div style={{ fontFamily: "Display", fontSize: 42, marginTop: 20, color: "#DCC4A1" }}>{tagline}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Body", fontSize: 24, color: "rgba(250,248,243,0.75)" }}>
           <span>{meta}</span>

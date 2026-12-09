@@ -24,7 +24,7 @@ interface ImageCarouselProps {
   priority?: boolean;
 }
 
-/** Swipeable Embla gallery with arrows (desktop) and dots. */
+/** Swipeable Embla gallery with prev/next arrows and dots. */
 export function ImageCarousel({ images, sizes, className, imageClassName, startIndex = 0, onImageClick, label, fit = "cover", priority }: ImageCarouselProps) {
   const t = useTranslations("common");
   const tr = useTranslations("rooms");
@@ -75,7 +75,7 @@ export function ImageCarousel({ images, sizes, className, imageClassName, startI
             type="button"
             onClick={prev}
             aria-label={t("previous")}
-            className="absolute left-3 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ocean opacity-0 shadow backdrop-blur transition group-hover/carousel:opacity-100 focus-visible:opacity-100 md:grid"
+            className="absolute left-3 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ocean shadow-md backdrop-blur transition hover:bg-white active:scale-95 md:size-10 md:opacity-80 md:group-hover/carousel:opacity-100 md:focus-visible:opacity-100"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -83,7 +83,7 @@ export function ImageCarousel({ images, sizes, className, imageClassName, startI
             type="button"
             onClick={next}
             aria-label={t("next")}
-            className="absolute right-3 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ocean opacity-0 shadow backdrop-blur transition group-hover/carousel:opacity-100 focus-visible:opacity-100 md:grid"
+            className="absolute right-3 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ocean shadow-md backdrop-blur transition hover:bg-white active:scale-95 md:size-10 md:opacity-80 md:group-hover/carousel:opacity-100 md:focus-visible:opacity-100"
           >
             <ChevronRight className="size-4" />
           </button>

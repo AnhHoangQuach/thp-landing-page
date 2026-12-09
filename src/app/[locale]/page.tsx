@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { About } from "@/components/sections/about";
 import { BanaHills } from "@/components/sections/bana-hills";
 import { BookingWidget } from "@/components/sections/booking-widget";
+import { LocationHighlights } from "@/components/sections/location-highlights";
 import { Combos } from "@/components/sections/combos";
 import { Contact } from "@/components/sections/contact";
 import { Explore } from "@/components/sections/explore";
@@ -24,6 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <main id="main">
         <Hero />
         <BookingWidget />
+        <LocationHighlights />
         <About />
         <Rooms />
         <Motorbikes />

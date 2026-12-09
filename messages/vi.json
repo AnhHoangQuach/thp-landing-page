@@ -86,15 +86,20 @@
   "about": {
     "eyebrow": "Về chúng tôi",
     "title": "Điểm dừng chân cho những hành trình đáng nhớ.",
-    "lead": "Nằm trên trục đường Nguyễn Hữu Thọ, Thiên Hân Phát là nơi nghỉ chân thuận tiện để bắt đầu mọi hành trình — từ sân bay, trung tâm thành phố đến biển Mỹ Khê hay đỉnh Bà Nà.",
+    "lead": "Nằm trên trục đường Nguyễn Hữu Thọ, Thiên Hân Phát chỉ cách sân bay quốc tế 6 km và trung tâm thành phố 4,7 km — điểm xuất phát thuận tiện cho mọi hành trình, từ Cầu Rồng, biển Mỹ Khê đến đỉnh Bà Nà.",
     "body": "Chúng tôi tin một chuyến đi trọn vẹn bắt đầu từ những điều giản dị: một căn phòng sạch sẽ, một chiếc xe sẵn sàng lăn bánh và những người bạn địa phương luôn sẵn lòng chỉ đường. Mọi dịch vụ — phòng nghỉ, xe máy, vé tham quan — đều được sắp xếp tại một nơi.",
-    "locationTitle": "Vị trí",
-    "nearbyTitle": "Khoảng cách tham khảo",
-    "amenitiesTitle": "Tiện nghi",
-    "amenitiesNote": "Danh sách tiện nghi đang được khách sạn xác nhận.",
+    "locationTitle": "Vị trí & khoảng cách",
+    "amenitiesTitle": "Tiện nghi khách sạn",
+    "amenitiesNote": "Theo thông tin niêm yết trên Booking.com",
     "cta": "Xem các hạng phòng",
-    "checkIn": "Nhận phòng từ",
-    "checkOut": "Trả phòng trước"
+    "nearbyGroups": {
+      "transport": "Di chuyển",
+      "landmark": "Điểm tham quan",
+      "beach": "Biển",
+      "family": "Vui chơi & mua sắm"
+    },
+    "rulesTitle": "Thông tin lưu trú",
+    "stars": "Khách sạn {count} sao"
   },
   "rooms": {
     "eyebrow": "Phòng nghỉ",
@@ -147,7 +152,7 @@
     "includes": "Bao gồm",
     "itinerary": "Lịch trình gợi ý",
     "book": "Đặt combo",
-    "scrollHint": "Kéo để xem thêm"
+    "scrollHint": "Vuốt hoặc dùng nút để xem thêm"
   },
   "explore": {
     "eyebrow": "Khám phá Đà Nẵng",
@@ -283,5 +288,9 @@
       "spam": "Yêu cầu không hợp lệ",
       "fallback": "Giá trị không hợp lệ"
     }
+  },
+  "location": {
+    "title": "Vị trí thuận tiện",
+    "note": "Khoảng cách ước tính theo Booking.com / OpenStreetMap — quãng đường thực tế có thể khác."
   }
 }
