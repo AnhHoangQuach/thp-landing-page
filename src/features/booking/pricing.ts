@@ -1,7 +1,6 @@
 import { getRoom } from "@/data/rooms";
 import { getMotorbike } from "@/data/motorbikes";
 import { getTicketPackage } from "@/data/tickets";
-import { getCombo } from "@/data/combos";
 import type { AppLocale, BookingType } from "@/types";
 import { daysBetween, type ServiceRequest } from "./schema";
 
@@ -73,12 +72,6 @@ export function estimateService(s: PartialService, locale: AppLocale = "vi"): Es
         itemName: pkg.name[locale],
         unitPrice: pkg.adultPrice,
       };
-    }
-    case "COMBO": {
-      const combo = s.itemId ? getCombo(s.itemId) : undefined;
-      if (!combo) return null;
-      const guests = Math.max(1, num(s.guests, 1));
-      return { total: combo.pricePerGuest * guests, units: guests, itemName: combo.name[locale], unitPrice: combo.pricePerGuest };
     }
   }
 }

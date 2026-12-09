@@ -1,7 +1,7 @@
 # Thiên Hân Phát Hotel — booking website
 
 Premium landing page and booking-request site for **Thiên Hân Phát Hotel**, 580 Nguyễn Hữu Thọ, Đà Nẵng.
-Guests can request hotel rooms, motorbike rentals, Bà Nà Hills tickets and travel combos. Every request is
+Guests can request hotel rooms, motorbike rentals and Bà Nà Hills tickets. Every request is
 validated on the server, priced from server-side data and delivered to the hotel's **Telegram group** — there is
 no database, payment or account system in this MVP.
 
@@ -47,11 +47,11 @@ src/
   app/sitemap.ts robots.ts opengraph-image.tsx
   components/ui/          shared primitives (button, inputs, date picker, stepper, carousel…)
   components/layout/      header, mobile nav, footer, floating contact toolbar / mobile booking bar
-  components/sections/    landing sections (hero, widget, about, rooms, motorbikes, Bà Nà, combos, explore…)
+  components/sections/    landing sections (hero, widget, about, rooms, motorbikes, Bà Nà, explore…)
   components/motion/      Lenis smooth scroll, GSAP reveals/parallax, magnetic CTA
   features/booking/       schema (Zod), pricing, defaults, booking modal/sheet, contact form, Telegram templates
-  features/{hotels,motorbikes,tickets,combos}/   service-specific interactive components
-  data/                   static catalog: rooms, motorbikes, tickets, combos, destinations, reviews, images
+  features/{hotels,motorbikes,tickets}/   service-specific interactive components
+  data/                   static catalog: rooms, motorbikes, tickets, destinations, reviews, images
   lib/                    telegram client, rate limit, KV adapter, Turnstile, security helpers, site config
   hooks/  types/  i18n/
 messages/vi.json, en.json translations
@@ -68,7 +68,8 @@ Everything marked `MOCK` / `REFERENCE` in `src/data` is placeholder content:
   automatically) and drop the `cf.bstatic.com` pattern in `next.config.ts`.
 - **Destination / scooter / Bà Nà photos** (`src/data/images.ts`) — Unsplash stock.
 - **Rooms, prices, sizes** (`src/data/rooms.ts`): room types and amenities follow Booking.com, sizes and prices
-  are MOCK. **Motorbike fleet & prices** (`motorbikes.ts`), **combos** (`combos.ts`) are MOCK.
+  are MOCK. **Motorbikes** (`motorbikes.ts`): prices are 2026 Da Nang reference rates and the fleet is unconfirmed;
+  model photos come from Wikimedia Commons (CC BY / CC BY-SA, credited on the page) until the hotel supplies its own.
   Distances in `hotel.ts` follow Booking.com (straight-line); `destinations.ts` distances are approximate.
 - **Bà Nà Hills prices** (`tickets.ts`) — publish only prices verified against Sun World's official list.
 - **Reviews** (`reviews.ts`) — empty on purpose; the section stays hidden until real, verifiable reviews are added.
@@ -93,7 +94,7 @@ Everything marked `MOCK` / `REFERENCE` in `src/data` is placeholder content:
 ## Animation guidelines
 
 - GSAP owns scroll-driven work (hero intro/parallax, SplitText masked headings, masked image reveals, Bà Nà
-  banner). Carousels (rooms, combos) use Embla with prev/next buttons. Motion owns component state (tabs, modals, drawers, hover, form states).
+  banner). Carousels (rooms) use Embla with prev/next buttons. Motion owns component state (tabs, modals, drawers, hover, form states).
   They never animate the same node.
 - All GSAP work lives in `gsap.matchMedia()` blocks: nothing runs with `prefers-reduced-motion`, parallax and pinning
   run on ≥1024px only, Lenis is disabled on touch devices.

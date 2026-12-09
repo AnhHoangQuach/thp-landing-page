@@ -1,15 +1,14 @@
 {
   "meta": {
     "title": "Khách sạn Thiên Hân Phát Đà Nẵng — Đặt phòng, thuê xe máy, vé Bà Nà Hills",
-    "description": "Khách sạn Thiên Hân Phát tại 580 Nguyễn Hữu Thọ, Đà Nẵng. Đặt phòng, thuê xe máy Đà Nẵng, đặt vé Bà Nà Hills và combo du lịch Đà Nẵng — nhân viên xác nhận nhanh chóng.",
-    "keywords": "Khách sạn Thiên Hân Phát Đà Nẵng, Khách sạn Nguyễn Hữu Thọ Đà Nẵng, Thuê xe máy Đà Nẵng, Đặt vé Bà Nà Hills, Combo du lịch Đà Nẵng"
+    "description": "Khách sạn Thiên Hân Phát tại 580 Nguyễn Hữu Thọ, Đà Nẵng. Đặt phòng, thuê xe máy Đà Nẵng và đặt vé Bà Nà Hills — nhân viên xác nhận nhanh chóng.",
+    "keywords": "Khách sạn Thiên Hân Phát Đà Nẵng, Khách sạn Nguyễn Hữu Thọ Đà Nẵng, Thuê xe máy Đà Nẵng, Đặt vé Bà Nà Hills"
   },
   "common": {
     "skipToContent": "Bỏ qua đến nội dung chính",
     "bookNow": "Đặt ngay",
     "perNight": "/ đêm",
     "perDay": "/ ngày",
-    "perGuest": "/ khách",
     "from": "Từ",
     "referencePrice": "Giá tham khảo",
     "referenceNote": "Giá tham khảo, có thể thay đổi theo mùa. Nhân viên sẽ xác nhận giá cuối cùng.",
@@ -35,7 +34,6 @@
     "rooms": "Phòng nghỉ",
     "motorbikes": "Thuê xe máy",
     "tickets": "Vé Bà Nà Hills",
-    "combos": "Combo du lịch",
     "explore": "Khám phá Đà Nẵng",
     "contact": "Liên hệ",
     "menu": "Mở menu",
@@ -61,8 +59,7 @@
     "tabs": {
       "HOTEL": "Phòng nghỉ",
       "MOTORBIKE": "Thuê xe máy",
-      "BANA_HILLS": "Vé Bà Nà",
-      "COMBO": "Combo"
+      "BANA_HILLS": "Vé Bà Nà"
     },
     "checkIn": "Nhận phòng",
     "checkOut": "Trả phòng",
@@ -72,13 +69,10 @@
     "return": "Trả xe",
     "visitDate": "Ngày tham quan",
     "package": "Gói vé",
-    "comboPackage": "Gói combo",
-    "travelDate": "Ngày khởi hành",
     "cta": {
       "HOTEL": "Đặt phòng ngay",
       "MOTORBIKE": "Thuê xe ngay",
-      "BANA_HILLS": "Đặt vé ngay",
-      "COMBO": "Đặt combo"
+      "BANA_HILLS": "Đặt vé ngay"
     },
     "note": "Không thanh toán trước · Nhân viên xác nhận mọi yêu cầu",
     "time": "Giờ"
@@ -118,23 +112,13 @@
   "motorbikes": {
     "eyebrow": "Thuê xe máy",
     "title": "Tự do khám phá Đà Nẵng theo cách của bạn.",
-    "lead": "Xe được bảo dưỡng định kỳ, giao nhận tại khách sạn, kèm mũ bảo hiểm. Chọn xe, chọn ngày — chúng tôi lo phần còn lại.",
+    "lead": "Giao nhận xe tại khách sạn, kèm mũ bảo hiểm. Chọn loại xe và gửi yêu cầu, nhân viên sẽ xác nhận cho bạn.",
     "all": "Tất cả",
     "filterLabel": "Lọc theo loại xe",
-    "rentalDates": "Thời gian thuê",
-    "estimate": "Chi phí dự kiến",
-    "days": "{count} ngày",
-    "pickDates": "Chọn ngày nhận và trả xe để xem chi phí dự kiến",
     "rent": "Thuê ngay",
-    "conditions": "Điều kiện thuê",
-    "engine": "Động cơ",
-    "transmission": "Hộp số",
-    "empty": "Không có xe phù hợp.",
     "fromShort": "từ {price}",
-    "priceRange": "{min} – {max} / ngày",
-    "electricMotor": "Động cơ điện",
-    "priceNote": "Giá tham khảo theo mặt bằng các tiệm cho thuê xe tại Đà Nẵng năm 2026, đã gồm 2 mũ bảo hiểm. Giá thực tế và xe còn trống được nhân viên xác nhận khi bạn gửi yêu cầu.",
-    "priceSingle": "{price} / ngày"
+    "priceNote": "Giá tham khảo theo mặt bằng các tiệm cho thuê tại Đà Nẵng năm 2026. Giá cuối cùng và xe còn trống được xác nhận khi bạn gửi yêu cầu.",
+    "photoCredits": "Nguồn ảnh xe (Wikimedia Commons)"
   },
   "tickets": {
     "eyebrow": "Vé Bà Nà Hills",
@@ -150,21 +134,12 @@
     "selected": "Đã chọn",
     "verifyNote": "Giá vé tham khảo — cần đối chiếu bảng giá chính thức của Sun World Bà Nà Hills trước khi xác nhận."
   },
-  "combos": {
-    "eyebrow": "Combo du lịch",
-    "title": "Trọn gói hành trình, nhẹ nhàng từng ngày.",
-    "lead": "Kết hợp phòng nghỉ, xe máy và vé tham quan trong một gói — tiết kiệm thời gian, tận hưởng nhiều hơn.",
-    "includes": "Bao gồm",
-    "itinerary": "Lịch trình gợi ý",
-    "book": "Đặt combo",
-    "scrollHint": "Vuốt hoặc dùng nút để xem thêm"
-  },
   "explore": {
     "eyebrow": "Khám phá Đà Nẵng",
     "title": "Thành phố của những cây cầu, biển xanh và núi mây.",
     "lead": "Từ khách sạn, chỉ vài phút chạy xe là bạn đã chạm đến những điểm đến đẹp nhất miền Trung.",
     "fromHotel": "từ khách sạn",
-    "plan": "Lên kế hoạch cùng chúng tôi"
+    "plan": "Thuê xe để khám phá"
   },
   "reviews": {
     "eyebrow": "Khách hàng nói gì",
@@ -209,16 +184,14 @@
     "title": {
       "HOTEL": "Yêu cầu đặt phòng",
       "MOTORBIKE": "Yêu cầu thuê xe máy",
-      "BANA_HILLS": "Yêu cầu đặt vé Bà Nà Hills",
-      "COMBO": "Yêu cầu đặt combo"
+      "BANA_HILLS": "Yêu cầu đặt vé Bà Nà Hills"
     },
     "subtitle": "Điền thông tin bên dưới. Đây là yêu cầu đặt dịch vụ — chưa phải xác nhận đặt chỗ.",
     "service": "Dịch vụ",
     "item": {
       "HOTEL": "Loại phòng",
       "MOTORBIKE": "Loại xe",
-      "BANA_HILLS": "Gói vé",
-      "COMBO": "Gói combo"
+      "BANA_HILLS": "Gói vé"
     },
     "selectPlaceholder": "Chọn…",
     "checkIn": "Nhận phòng",
@@ -228,8 +201,6 @@
     "returnDate": "Ngày trả xe",
     "returnTime": "Giờ trả",
     "visitDate": "Ngày tham quan",
-    "startDate": "Ngày khởi hành",
-    "endDate": "Kết thúc {date}",
     "quantity": "Số lượng xe",
     "fullName": "Họ và tên",
     "fullNamePlaceholder": "Nguyễn Văn A",
@@ -244,8 +215,7 @@
     "estimateDetail": {
       "HOTEL": "{units} đêm × {price}",
       "MOTORBIKE": "{units} ngày × {price}",
-      "BANA_HILLS": "{units} khách",
-      "COMBO": "{units} khách × {price}"
+      "BANA_HILLS": "{units} khách"
     },
     "estimatePending": "Hoàn tất thông tin để xem chi phí dự kiến",
     "estimateNote": "Giá tham khảo. Không cần thanh toán lúc này.",

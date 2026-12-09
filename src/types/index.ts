@@ -5,11 +5,19 @@ export type { AppLocale };
 /** Text stored in static data files, one value per supported locale. */
 export type LocalizedText = Record<AppLocale, string>;
 
-export type BookingType = "HOTEL" | "MOTORBIKE" | "BANA_HILLS" | "COMBO";
+export type BookingType = "HOTEL" | "MOTORBIKE" | "BANA_HILLS";
+
+export interface ImageCredit {
+  author: string;
+  license: string;
+  url: string;
+}
 
 export interface ImageAsset {
   src: string;
   alt: LocalizedText;
+  /** Attribution for openly licensed photos (e.g. Wikimedia Commons). */
+  credit?: ImageCredit;
 }
 
 export interface Room {
@@ -32,11 +40,8 @@ export interface Motorbike {
   id: string;
   model: string;
   category: VehicleCategory;
-  transmission: LocalizedText;
   engine: string;
   pricePerDay: number;
-  description: LocalizedText;
-  conditions: LocalizedText[];
   image: ImageAsset;
 }
 
@@ -49,18 +54,6 @@ export interface TicketPackage {
   conditions: LocalizedText[];
   adultPrice: number;
   childPrice: number;
-}
-
-export interface ComboPackage {
-  id: string;
-  name: LocalizedText;
-  duration: LocalizedText;
-  nights: number;
-  image: ImageAsset;
-  includes: LocalizedText[];
-  itinerary: LocalizedText[];
-  pricePerGuest: number;
-  badge?: LocalizedText;
 }
 
 export interface Destination {

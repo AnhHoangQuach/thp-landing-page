@@ -9,7 +9,7 @@ export async function Footer() {
   const tn = await getTranslations("nav");
   const tc = await getTranslations("contact");
   const year = new Date().getFullYear();
-  const services = NAV_ITEMS.filter((n) => ["rooms", "motorbikes", "tickets", "combos"].includes(n.key));
+  const services = NAV_ITEMS.filter((n) => ["rooms", "motorbikes", "tickets"].includes(n.key));
 
   return (
     <footer className="relative overflow-hidden bg-ocean-950 pb-28 pt-20 text-ivory/80 md:pb-12">

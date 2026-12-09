@@ -1,6 +1,6 @@
 /**
  * STOCK PHOTOGRAPHY (not the hotel): replace with own photos when available.
- * Destination, Bà Nà and scooter imagery from Unsplash (Unsplash License).
+ * Destination and Bà Nà imagery from Unsplash (Unsplash License).
  * Photos of the hotel itself live in ./hotel-photos.ts (from its Booking.com
  * listing).
  */
@@ -33,11 +33,4 @@ export const img = {
   hoiAnBridge: u("photo-1787731218441-1ed95e59b54d"),
   market: u("photo-1746362723270-ae6fba4c1436"),
   marketSeafood: u("photo-1746362723195-c42946f3633b"),
-  // Scooters
-  scooterStreet: u("photo-1773414001281-7e1cadd04a79"),
-  scooterCouple: u("photo-1591866605101-67aa6d498cce"),
-  scooterRoad: u("photo-1613131145282-9476375618e1"),
-  scooterRider: u("photo-1713246716661-adcbe27c6b5e"),
-  scooterMan: u("photo-1679058398687-9e739dac45de"),
-  scooterAlley: u("photo-1712994121512-33d1261919c7"),
 } as const;

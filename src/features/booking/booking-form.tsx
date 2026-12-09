@@ -12,9 +12,8 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
-import { getCombo } from "@/data/combos";
 import { siteConfig, telHref } from "@/lib/site";
-import { cn, formatDateVN, formatVND } from "@/lib/utils";
+import { cn, formatVND } from "@/lib/utils";
 import type { AppLocale, BookingType } from "@/types";
 import { LIMITS, MOTORBIKE_TIME_SLOTS } from "./constants";
 import { buildDefaults, itemsByType, type BookingPrefill } from "./defaults";
@@ -117,7 +116,6 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
   }
 
   const items = itemsByType[type];
-  const combo = type === "COMBO" && values.itemId ? getCombo(values.itemId) : undefined;
   const submitting = status.kind === "submitting";
 
   return (
@@ -145,7 +143,7 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
                     reset({ ...buildDefaults({ type: next }), fullName: keep.fullName, phone: keep.phone, email: keep.email, note: keep.note, consent: keep.consent });
                   }}
                 >
-                  {(["HOTEL", "MOTORBIKE", "BANA_HILLS", "COMBO"] as const).map((k) => (
+                  {(["HOTEL", "MOTORBIKE", "BANA_HILLS"] as const).map((k) => (
                     <option key={k} value={k}>
                       {t(`title.${k}`)}
                     </option>
@@ -197,12 +195,6 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
                 {renderDateField({ name: "visitDate", label: t("visitDate"), min: today, max: maxDate, className: "sm:col-span-2" })}
                 {renderStepField({ name: "adults", label: tc("adults"), min: 1, max: LIMITS.guests.max })}
                 {renderStepField({ name: "children", label: tc("children"), min: 0, max: LIMITS.guests.max })}
-              </>
-            )}
-            {type === "COMBO" && (
-              <>
-                {renderDateField({ name: "startDate", label: t("startDate"), min: today, max: maxDate, hint: combo && values.startDate ? t("endDate", { date: formatDateVN(addDaysISO(values.startDate, combo.nights)) }) : undefined })}
-                {renderStepField({ name: "guests", label: tc("guests"), min: 1, max: LIMITS.guests.max })}
               </>
             )}
           </motion.div>

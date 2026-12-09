@@ -3,7 +3,6 @@ import { LIMITS } from "./constants";
 import { rooms } from "@/data/rooms";
 import { motorbikes } from "@/data/motorbikes";
 import { ticketPackages } from "@/data/tickets";
-import { combos } from "@/data/combos";
 
 /**
  * Validation messages are translation keys under `booking.errors.*` so the same
@@ -55,7 +54,6 @@ const ids = <T extends { id: string }>(list: readonly T[]) => list.map((x) => x.
 export const roomIds = ids(rooms);
 export const motorbikeIds = ids(motorbikes);
 export const ticketIds = ids(ticketPackages);
-export const comboIds = ids(combos);
 
 /** Strip control characters and collapse whitespace in free text. */
 const cleanText = (max: number) =>
@@ -131,14 +129,7 @@ export const banaRequest = z.object({
   children: int(LIMITS.children.min, LIMITS.guests.max),
 });
 
-export const comboRequest = z.object({
-  type: z.literal("COMBO"),
-  itemId: z.enum(comboIds),
-  startDate: futureDate,
-  guests: int(LIMITS.guests.min, LIMITS.guests.max),
-});
-
-export const serviceSchema = z.discriminatedUnion("type", [hotelRequest, motorbikeRequest, banaRequest, comboRequest]);
+export const serviceSchema = z.discriminatedUnion("type", [hotelRequest, motorbikeRequest, banaRequest]);
 
 export const bookingRequestSchema = z.object({
   service: serviceSchema,
@@ -150,7 +141,6 @@ export type ServiceRequest = z.output<typeof serviceSchema>;
 export type HotelRequest = z.output<typeof hotelRequest>;
 export type MotorbikeRequest = z.output<typeof motorbikeRequest>;
 export type BanaRequest = z.output<typeof banaRequest>;
-export type ComboRequest = z.output<typeof comboRequest>;
 export type ContactDetails = z.output<typeof contactSchema>;
 export type BookingRequest = z.output<typeof bookingRequestSchema>;
 export type BookingRequestInput = z.input<typeof bookingRequestSchema>;
@@ -164,7 +154,7 @@ export type BookingRequestInput = z.input<typeof bookingRequestSchema>;
  */
 export const bookingFormSchema = z
   .object({
-    type: z.enum(["HOTEL", "MOTORBIKE", "BANA_HILLS", "COMBO"]),
+    type: z.enum(["HOTEL", "MOTORBIKE", "BANA_HILLS"]),
     itemId: z.string().min(1, "required"),
     checkIn: z.string().optional(),
     checkOut: z.string().optional(),
@@ -173,12 +163,10 @@ export const bookingFormSchema = z
     returnDate: z.string().optional(),
     returnTime: z.string().optional(),
     visitDate: z.string().optional(),
-    startDate: z.string().optional(),
     adults: z.number().optional(),
     children: z.number().optional(),
     rooms: z.number().optional(),
     quantity: z.number().optional(),
-    guests: z.number().optional(),
     fullName: z.string(),
     phone: z.string(),
     email: z.string().optional(),
@@ -226,8 +214,6 @@ export function pickService(v: BookingFormValues) {
       };
     case "BANA_HILLS":
       return { type: v.type, itemId: v.itemId, visitDate: v.visitDate, adults: v.adults, children: v.children };
-    case "COMBO":
-      return { type: v.type, itemId: v.itemId, startDate: v.startDate, guests: v.guests };
   }
 }
 

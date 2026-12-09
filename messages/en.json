@@ -1,15 +1,14 @@
 {
   "meta": {
     "title": "Thien Han Phat Hotel Da Nang — Rooms, Motorbike Rental, Ba Na Hills Tickets",
-    "description": "Thien Han Phat Hotel at 580 Nguyen Huu Tho, Da Nang. Book rooms, rent a motorbike in Da Nang, reserve Ba Na Hills tickets and Da Nang travel combos — confirmed personally by our team.",
-    "keywords": "Thien Han Phat Hotel Da Nang, Nguyen Huu Tho hotel Da Nang, Da Nang motorbike rental, Ba Na Hills tickets, Da Nang travel combo"
+    "description": "Thien Han Phat Hotel at 580 Nguyen Huu Tho, Da Nang. Book rooms, rent a motorbike in Da Nang and reserve Ba Na Hills tickets — confirmed personally by our team.",
+    "keywords": "Thien Han Phat Hotel Da Nang, Nguyen Huu Tho hotel Da Nang, Da Nang motorbike rental, Ba Na Hills tickets"
   },
   "common": {
     "skipToContent": "Skip to main content",
     "bookNow": "Book now",
     "perNight": "/ night",
     "perDay": "/ day",
-    "perGuest": "/ guest",
     "from": "From",
     "referencePrice": "Reference price",
     "referenceNote": "Reference prices may vary by season. Our team confirms the final price.",
@@ -35,7 +34,6 @@
     "rooms": "Rooms",
     "motorbikes": "Motorbikes",
     "tickets": "Ba Na Hills",
-    "combos": "Combos",
     "explore": "Explore Da Nang",
     "contact": "Contact",
     "menu": "Open menu",
@@ -61,8 +59,7 @@
     "tabs": {
       "HOTEL": "Rooms",
       "MOTORBIKE": "Motorbikes",
-      "BANA_HILLS": "Ba Na tickets",
-      "COMBO": "Combos"
+      "BANA_HILLS": "Ba Na tickets"
     },
     "checkIn": "Check-in",
     "checkOut": "Check-out",
@@ -72,13 +69,10 @@
     "return": "Return",
     "visitDate": "Visit date",
     "package": "Package",
-    "comboPackage": "Combo",
-    "travelDate": "Start date",
     "cta": {
       "HOTEL": "Book room",
       "MOTORBIKE": "Rent now",
-      "BANA_HILLS": "Book tickets",
-      "COMBO": "Book combo"
+      "BANA_HILLS": "Book tickets"
     },
     "note": "No prepayment · Every request is confirmed by our team",
     "time": "time"
@@ -118,23 +112,13 @@
   "motorbikes": {
     "eyebrow": "Motorbike rental",
     "title": "Explore Da Nang freely, your way.",
-    "lead": "Regularly serviced bikes, hotel pickup and return, helmets included. Choose a bike and your dates — we handle the rest.",
+    "lead": "Delivered to and collected from the hotel, helmets included. Pick a bike type and send a request; our team will confirm.",
     "all": "All",
     "filterLabel": "Filter by vehicle type",
-    "rentalDates": "Rental period",
-    "estimate": "Estimated cost",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "pickDates": "Choose pickup and return dates to see an estimate",
     "rent": "Rent now",
-    "conditions": "Rental conditions",
-    "engine": "Engine",
-    "transmission": "Transmission",
-    "empty": "No matching vehicles.",
     "fromShort": "from {price}",
-    "priceRange": "{min} – {max} / day",
-    "electricMotor": "Electric motor",
-    "priceNote": "Reference prices based on Da Nang rental shops in 2026, two helmets included. Staff confirm the final price and availability when you send a request.",
-    "priceSingle": "{price} / day"
+    "priceNote": "Reference prices based on Da Nang rental shops in 2026. Final price and availability are confirmed when you send a request.",
+    "photoCredits": "Bike photo credits (Wikimedia Commons)"
   },
   "tickets": {
     "eyebrow": "Ba Na Hills tickets",
@@ -150,21 +134,12 @@
     "selected": "Selected",
     "verifyNote": "Reference prices — to be checked against the official Sun World Ba Na Hills price list before confirmation."
   },
-  "combos": {
-    "eyebrow": "Travel combos",
-    "title": "The whole journey, effortlessly packaged.",
-    "lead": "Rooms, motorbikes and sightseeing in a single package — less planning, more enjoying.",
-    "includes": "Includes",
-    "itinerary": "Suggested itinerary",
-    "book": "Book combo",
-    "scrollHint": "Swipe or use the arrows"
-  },
   "explore": {
     "eyebrow": "Explore Da Nang",
     "title": "A city of bridges, blue sea and misty mountains.",
     "lead": "From the hotel, the most beautiful places in central Vietnam are only a short ride away.",
     "fromHotel": "from the hotel",
-    "plan": "Plan your trip with us"
+    "plan": "Rent a bike to explore"
   },
   "reviews": {
     "eyebrow": "Guest stories",
@@ -209,16 +184,14 @@
     "title": {
       "HOTEL": "Room booking request",
       "MOTORBIKE": "Motorbike rental request",
-      "BANA_HILLS": "Ba Na Hills ticket request",
-      "COMBO": "Combo booking request"
+      "BANA_HILLS": "Ba Na Hills ticket request"
     },
     "subtitle": "Fill in the details below. This is a booking request — not yet a confirmed reservation.",
     "service": "Service",
     "item": {
       "HOTEL": "Room type",
       "MOTORBIKE": "Vehicle",
-      "BANA_HILLS": "Ticket package",
-      "COMBO": "Combo"
+      "BANA_HILLS": "Ticket package"
     },
     "selectPlaceholder": "Select…",
     "checkIn": "Check-in",
@@ -228,8 +201,6 @@
     "returnDate": "Return date",
     "returnTime": "Return time",
     "visitDate": "Visit date",
-    "startDate": "Start date",
-    "endDate": "Ends {date}",
     "quantity": "Number of bikes",
     "fullName": "Full name",
     "fullNamePlaceholder": "Jane Doe",
@@ -244,8 +215,7 @@
     "estimateDetail": {
       "HOTEL": "{units, plural, one {# night} other {# nights}} × {price}",
       "MOTORBIKE": "{units, plural, one {# day} other {# days}} × {price}",
-      "BANA_HILLS": "{units, plural, one {# guest} other {# guests}}",
-      "COMBO": "{units, plural, one {# guest} other {# guests}} × {price}"
+      "BANA_HILLS": "{units, plural, one {# guest} other {# guests}}"
     },
     "estimatePending": "Complete the details to see an estimate",
     "estimateNote": "Reference price. No payment needed now.",

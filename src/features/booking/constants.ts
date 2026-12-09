@@ -1,6 +1,6 @@
 import type { BookingType } from "@/types";
 
-export const BOOKING_TYPES = ["HOTEL", "MOTORBIKE", "BANA_HILLS", "COMBO"] as const satisfies readonly BookingType[];
+export const BOOKING_TYPES = ["HOTEL", "MOTORBIKE", "BANA_HILLS"] as const satisfies readonly BookingType[];
 
 export const LIMITS = {
   adults: { min: 1, max: 20 },

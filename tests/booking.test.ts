@@ -49,10 +49,10 @@ describe("server validation", () => {
   it("ignores any client-supplied price field", () => {
     const parsed = bookingRequestSchema.parse({
       ...base,
-      service: { type: "COMBO", itemId: "danang-2d", startDate: d(5), guests: 2, price: 1 },
+      service: { type: "BANA_HILLS", itemId: "cable-car", visitDate: d(5), adults: 2, children: 0, price: 1 },
     });
     expect("price" in parsed.service).toBe(false);
-    expect(estimateRequest(parsed.service).total).toBe(900_000);
+    expect(estimateRequest(parsed.service).total).toBe(2_000_000);
   });
 
   it("rejects past dates, reversed ranges, unknown items and missing consent", () => {
@@ -67,7 +67,7 @@ describe("server validation", () => {
     const r = bookingRequestSchema.safeParse({
       ...base,
       website: "http://spam",
-      service: { type: "COMBO", itemId: "danang-2d", startDate: d(5), guests: 2 },
+      service: { type: "BANA_HILLS", itemId: "cable-car", visitDate: d(5), adults: 2, children: 0 },
     });
     expect(r.success).toBe(false);
     expect(r.error?.issues.some((i) => i.message === "spam")).toBe(true);
